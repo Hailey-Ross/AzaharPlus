@@ -24,7 +24,7 @@ jobs:
         shell: msys2 {0}
     env:
       # The upstream release hails-additions follows (update it with each sync to a new tag).
-      UPSTREAM_TAG: AZAHAR_PLUS_2126_2_A
+      UPSTREAM_TAG: "AZAHAR_PLUS_2127_1_A"
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_COMPILERCHECK: content
       CCACHE_SLOPPINESS: time_macros
