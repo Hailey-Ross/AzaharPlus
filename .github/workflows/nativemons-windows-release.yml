@@ -126,8 +126,11 @@ jobs:
           path: ${{ env.CCACHE_DIR }}
           key: linux-appimage-${{ github.sha }}
           restore-keys: linux-appimage-
+      # The repository's build/ holds AzaharPlus's own helper scripts; .ci/linux.sh makes build/ itself.
       - name: Build
-        run: ./.ci/linux.sh
+        run: |
+          mv build build-scripts
+          ./.ci/linux.sh
       - name: Save the compile cache
         # Saved even when the build fails, so a retry doesn't start cold.
         if: always()
